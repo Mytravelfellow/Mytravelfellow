@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Travel Fellow | Next Adventure Unfolding Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0ea5e9;
+      --accent: #f59e0b;
+      --bg-dark: #070d19;
+      --card-bg: rgba(15, 23, 42, 0.75);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.15), transparent 40%),
+                  radial-gradient(circle at 80% 80%, rgba(245, 158, 11, 0.1), transparent 40%),
+                  var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 40px 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient travel background pattern */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .header, .main-card, .footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Main Container */
+    .main-card {
+      max-width: 680px;
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 48px 36px;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      margin: 30px 0;
+    }
+
+    .brand-title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #ffffff 30%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--accent);
+      font-size: 1.25rem;
+      margin-bottom: 24px;
+    }
+
+    .description {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    /* Feature Highlights */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+      text-align: left;
+    }
+
+    .highlight-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 16px;
+      border-radius: 14px;
+    }
+
+    .highlight-icon {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .highlight-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .highlight-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Social Links */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.25s ease;
+    }
+
+    .social-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    .footer {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="brand-tag">
+      <span>✦</span> Expeditions & Community
+    </div>
+  </header>
+
+  <main class="main-card">
+    <h1 class="brand-title">My Travel Fellow</h1>
+    <p class="tagline">Explore the world together.</p>
+    
+    <p class="description">
+      We are crafting a dedicated space for globetrotters, creators, and wanderers to connect, share journeys, and curate authentic travel experiences. Our official platform is taking flight shortly.
+    </p>
+
+    <div class="highlights">
+      <div class="highlight-box">
+        <div class="highlight-icon">🗺️</div>
+        <div class="highlight-title">Curated Routes</div>
+        <div class="highlight-sub">Signature travel paths</div>
+      </div>
+      <div class="highlight-box">
+        <div class="highlight-icon">🤝</div>
+        <div class="highlight-title">Travel Fellows</div>
+        <div class="highlight-sub">Global community network</div>
+      </div>
+      <div class="highlight-box">
+        <div class="highlight-icon">📸</div>
+        <div class="highlight-title">Visual Stories</div>
+        <div class="highlight-sub">Cinematic memories</div>
+      </div>
+    </div>
+
+    <div class="social-links">
+      <a href="https://instagram.com" target="_blank" class="social-btn">Instagram</a>
+      <a href="https://youtube.com" target="_blank" class="social-btn">YouTube</a>
+      <a href="mailto:contact@mytravelfellow.com" class="social-btn">Get in Touch</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 My Travel Fellow. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
